@@ -1,6 +1,15 @@
 Forecasting Dead Sea levels with Random Forest corrections to a minimum-based rule
 ================================================================================
 
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YousefSharrab/dead-sea-rf/blob/main/Dead_Sea_RF_Colab.ipynb) · [View the executed notebook](Dead_Sea_RF_Colab.ipynb) · [Download the tables, figures and report](Dead_Sea_Journal_Outputs.zip?raw=true)
+
+Reproduce the journal in Google Colab
+-------------------------------------
+
+Open the notebook and choose Runtime → Run all on a CPU runtime. It verifies the [archived inputs](https://github.com/YousefSharrab/dead-sea-rf/tree/8fee05880d375a940589f001596ab975135a42e1), reconstructs the historical and test records, refits the 108 candidates and three controls, then reproduces all 10 journal tables and 3 figures. The data and model code remain pinned to revision `8fee058` so the calculation uses the exact snapshot cited in the paper.
+
+The final checks compare 15 result files, 454 table cells and 76 plotted values. The notebook builds `Dead_Sea_Journal_Outputs.zip` with an offline HTML report, CSV tables and chart data, PNG and PDF figures, diagnostics and verification records. You can inspect the saved outputs on GitHub without running the notebook. The original Python scripts and data are in the replication archive below.
+
 [Download the complete replication archive](Dead_Sea_RF_Replication.zip?raw=true) · [View the search protocol](protocol.txt) · [Inspect annual forecasts](primary_forecasts.csv) · [Check the archive digest](SHA256SUMS.txt)
 
 This repository contains the observations, Python scripts and saved results for a study of annual Dead Sea water levels. The snapshot is dated 23 December 2026. The archive preserves the directory structure the scripts use. The tables on this page are copies for browsing.

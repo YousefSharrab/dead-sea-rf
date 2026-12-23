@@ -1,0 +1,69 @@
+Forecasting Dead Sea levels with Random Forest corrections to a minimum-based rule
+================================================================================
+
+[Download the complete replication archive](Dead_Sea_RF_Replication.zip?raw=true) · [View the search protocol](protocol.txt) · [Inspect annual forecasts](primary_forecasts.csv) · [Check the archive digest](SHA256SUMS.txt)
+
+This repository contains the observations, Python scripts and saved results for a study of annual Dead Sea water levels. The snapshot is dated 23 December 2026. The archive preserves the directory structure the scripts use. The tables on this page are copies for browsing.
+
+Study design
+------------
+
+The annual target is the mean of the dated gauge readings in each year. The reference forecast subtracts a historical median offset of 0.445 m from the preceding year's lowest recorded level. The Random Forest estimates a correction using four gauge variables and two indicators of atmospheric demand.
+
+Training and model selection used observations through 2013. The search evaluated 108 configurations in four successive five-year validation blocks from 1994 through 2013. For each test year from 2014 through 2026, the inputs advance through the preceding December while the fitted model remains fixed. Earlier exploratory analyses had examined the test years, so the evaluation is retrospective.
+
+The selected six-input forest (RF049) reduced mean absolute error from 9.50 cm to 7.78 cm over 13 annual forecasts. The relative reduction was 18.11%. It had the smaller error in six of the 13 years. The uncertainty interval for the mean paired improvement includes zero. The 2026 mean is provisional because the last reading was on 1 December 2026, with 12 readings in nine months. The [score table](scores.csv) also reports results through 2025.
+
+Files to inspect
+----------------
+
+| Files | Contents |
+| --- | --- |
+| [Gauge readings](dead_sea_gauge.csv) · [Annual statistics](annual.csv) | 696 dated observations from October 1976 through December 2026. Elevations are in metres relative to sea level. |
+| [Monthly data](Dead_Sea_Monthly_Data.csv) | 603 calendar months, of which 553 have gauge observations. The panel is aligned to the observation month. Forecasting requires lagged inputs. |
+| [Protocol](protocol.txt) · [Validation scores](validation_scores.csv) · [Saved choices](selection.json) | Search space, validation blocks, controls, selection rule, model settings and input checksums. |
+| [Annual forecasts](primary_forecasts.csv) · [Scores](scores.csv) · [Monthly forecasts](monthly_predictions.csv) | Annual elevations, declines, absolute errors and comparisons. The one-month experiment is separate. |
+| [Water balance](water.csv) · [Recovery scenarios](recovery.csv) | Estimated net volumes in million cubic metres. Holding the level offsets a decline. Reversing it offsets the decline and adds an equal rise. These are lake storage estimates. Conveyance losses would require separate estimates. |
+| [Source key](source_key.csv) · [Complete archive](Dead_Sea_RF_Replication.zip?raw=true) | Source links, coverage notes, inputs, historical and test partitions, Python scripts, pinned dependencies and all saved tables. |
+
+Verify the saved results
+------------------------
+
+Download the replication ZIP linked above and open a terminal in the download folder. Use Python 3.12 in a fresh virtual environment.
+
+```sh
+python -m zipfile -e Dead_Sea_RF_Replication.zip .
+cd replication
+python -m pip install -r requirements.txt
+python verify.py
+```
+
+The outer SHA256SUMS.txt covers the ZIP. The inner replication/SHA256SUMS.txt covers the 81 archived files. To check the files before rerunning the analysis on a system with sha256sum, run `sha256sum -c SHA256SUMS.txt` inside the extracted replication directory.
+
+Reproduce the analysis
+----------------------
+
+Run the following commands from the extracted replication directory after installing the dependencies. The archived observations are sufficient for an offline run. The selection step fits the models and creates a local cache for the test step.
+
+```sh
+python data/aggregate.py
+python data/evaporation_proxy.py
+python kinneret/aggregate.py
+python monthly_panel.py
+python split.py
+python select_rf.py
+python test.py
+python secondary.py
+python verify.py
+```
+
+The archive's README.txt explains column names, the model key, units and additional checks.
+
+Sources and attribution
+-----------------------
+
+The [Israel Water Authority](https://data.gov.il/he/datasets/water_authority/https-www-data-gov-il-dataset-683/823479b4-4771-43d8-9189-6a2a1dcaaf10) provides the dated lake levels. The [Amman Airport series](https://en.tutiempo.net/climate/ws-402700.html) supplies regional meteorological observations. Reference evapotranspiration is a proxy for atmospheric demand. The [area study](https://doi.org/10.3390/w18131537) informs the volume calculations.
+
+The Lower Jordan discharge subset uses data from N. Hillel, S. Geyer, T. Licha, S. Khayat, J. B. Laronne and C. Siebert (2020), [PANGAEA](https://doi.org/10.1594/PANGAEA.919104), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Date and discharge were extracted and aggregated by month. Missing values were left blank.
+
+See data/lake_notes.txt, data/weather_sources.txt, data/COVERAGE.txt, data/source_key.csv and the station folders in the ZIP for the full provenance, coverage and limitations. Original providers retain their applicable rights.

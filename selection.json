@@ -1,0 +1,137 @@
+{
+  "training_cutoff": 2013,
+  "fold_ends": [
+    1993,
+    1998,
+    2003,
+    2008
+  ],
+  "inputs": {
+    "Local": [
+      "age",
+      "recent",
+      "half",
+      "trend"
+    ],
+    "Demand": [
+      "age",
+      "recent",
+      "half",
+      "trend",
+      "eto",
+      "vpd"
+    ],
+    "Regional": [
+      "H",
+      "age",
+      "turn",
+      "recent",
+      "half",
+      "trend",
+      "rain1",
+      "rain3",
+      "temp3",
+      "tempJ3",
+      "hot",
+      "upstream",
+      "upchange",
+      "humidity",
+      "wind",
+      "rain12",
+      "k_rise",
+      "summer_rh",
+      "summer_wind",
+      "summer_t"
+    ]
+  },
+  "offset_m": 0.4450000000000216,
+  "selection": {
+    "primary": "RF049",
+    "minimum": "RF086",
+    "group_minima": {
+      "Local": "RF013",
+      "Demand": "RF049",
+      "Regional": "RF086"
+    },
+    "lowest_MAE_cm": 12.647974999999576,
+    "tolerance_cm": 2.0656569634451616,
+    "limit_cm": 14.713631963444737,
+    "eligible": [
+      "RF049",
+      "RF086"
+    ]
+  },
+  "frozen": {
+    "Fixed_Local": {
+      "group": "Local",
+      "criterion": "absolute_error",
+      "min_samples_leaf": 5,
+      "max_features": 1.0,
+      "max_depth": null,
+      "n_estimators": 200,
+      "random_state": 42
+    },
+    "Fixed_Demand": {
+      "group": "Demand",
+      "criterion": "absolute_error",
+      "min_samples_leaf": 5,
+      "max_features": 1.0,
+      "max_depth": null,
+      "n_estimators": 200,
+      "random_state": 42
+    },
+    "Fixed_Regional": {
+      "group": "Regional",
+      "criterion": "absolute_error",
+      "min_samples_leaf": 5,
+      "max_features": 1.0,
+      "max_depth": null,
+      "n_estimators": 200,
+      "random_state": 42
+    },
+    "RF013": {
+      "group": "Local",
+      "criterion": "absolute_error",
+      "min_samples_leaf": 5,
+      "max_features": 0.5,
+      "max_depth": 2,
+      "n_estimators": 500,
+      "random_state": 42
+    },
+    "RF049": {
+      "group": "Demand",
+      "criterion": "absolute_error",
+      "min_samples_leaf": 5,
+      "max_features": 0.5,
+      "max_depth": 2,
+      "n_estimators": 500,
+      "random_state": 42
+    },
+    "RF086": {
+      "group": "Regional",
+      "criterion": "absolute_error",
+      "min_samples_leaf": 5,
+      "max_features": 0.5,
+      "max_depth": null,
+      "n_estimators": 500,
+      "random_state": 42
+    }
+  },
+  "sklearn": "1.8.0",
+  "digests": {
+    "protocol.txt": "2f11e3861b1f6984821fe4796f2bb5dc0799fe67d4d6f30aea48f97c5b27cc14",
+    "select_rf.py": "33f133c6b7cb97d03d73fcb68ab4b94e1bad2d26979a44a27ffef1f1034609b4",
+    "forest.py": "337aa71b21d10a789b5409baf68119bd3d7d6f3512c13ba5d9f05ce974f3114a",
+    "history/amman_40270.csv": "961a228d27e2cf4ce42f9489b44646c241e2ffeb2edf6674215f2b3d943d618f",
+    "history/amman_annual.csv": "f7b142757a3570bcc9f77704a1f191e2083fedbb8a23ce9be10de53688eeb28b",
+    "history/amman_monthly.csv": "9ba5d05ef56b61d90ed2be97fda139a9f1c953bbba814273f36f31c0a7497573",
+    "history/annual.csv": "f4fc2af3eb7ea3b9d4f61b7e07b3a3e3e31ff98790ecb381b23789c6d3755709",
+    "history/dead_sea_gauge.csv": "55ac0f25ec01da16a9bd28ee08640ca2f6d383c2a9982ff19d8c63fee9625d39",
+    "history/december.csv": "ececbca842eef8827a94e36257b9a20a1b4a6ee7d4f99ebb5c3409352e14203f",
+    "history/evaporation_proxy.csv": "7874b6f027561378e48b35569928af007ff7c236fdc961e653189f4920410df2",
+    "history/kin_monthly.csv": "1c3c2dd7ef3a21d616392806396cab2405195b80c59e972fd4b1c52ecbfcb04f",
+    "history/monthly.csv": "3649ae5b31b3356199054e107b5fc6e951ddfe7f35c95effc38844192a05848d",
+    "history/regional.csv": "813f75bcdcc4d85641775c013d850466ed440d224be9adbdccaad4c129478a07",
+    "results/validation_scores.csv": "28184e59f56276634ce50557c87b348973fc8b37ddb68f60ab8b826c8bcf7b3f"
+  }
+}
